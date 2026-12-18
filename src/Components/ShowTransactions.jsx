@@ -5,7 +5,6 @@ import {
     Pencil,
     Trash2,
     Save,
-    Search
 
 } from "lucide-react";
 import toast from "react-hot-toast";

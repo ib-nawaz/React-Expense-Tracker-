@@ -1,5 +1,6 @@
 import './App.css'
 import Navbar from './Components/Navbar'
+import ChromeRedirectBanner from './Components/ChromeRedirectBanner'
 import ShowBalance from './Components/ShowBalance'
 import SetTransactions from './Components/SetTransactions'
 import ShowTransactions from './Components/ShowTransactions'
@@ -35,6 +36,7 @@ function App() {
     <>
       <div className="min-h-screen bg-[#FFF9F2]">
         <Toaster />
+        <ChromeRedirectBanner />
         <Navbar />
         <ShowBalance />
         <SetTransactions />
