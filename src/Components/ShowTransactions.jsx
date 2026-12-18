@@ -6,6 +6,7 @@ import {
     Trash2,
     Save,
     Search
+
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -90,14 +91,15 @@ const ShowTransactions = () => {
                     <span>Transactions</span>
                 </div>
 
-                <div className="w-full flex justify-between items-center gap-4 px-4 py-3 bg-white rounded-xl shadow-sm">
+                <div className="flex w-full flex-col gap-4 rounded-xl bg-white px-3 py-3 shadow-sm sm:px-4 md:flex-row md:items-center md:justify-between">
 
                     {/* Filter Buttons */}
-                    <div className="flex items-center gap-3">
+                    <div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3">
+
                         <button
                             onClick={() => setbtn("All")}
-                            className={`px-6 py-2 rounded-lg font-medium shadow-md transition-all duration-200
-    ${btn === "All"
+                            className={`rounded-lg px-3 py-2 text-sm font-medium shadow-md transition-all duration-200 sm:px-6 sm:text-base
+            ${btn === "All"
                                     ? "bg-purple-600 text-white shadow-purple-200"
                                     : "bg-blue-100 text-blue-700 hover:bg-blue-200"
                                 }`}
@@ -107,38 +109,46 @@ const ShowTransactions = () => {
 
                         <button
                             onClick={() => setbtn("Income")}
-                            className={`px-6 py-2 rounded-lg hover:bg-purple-100 transition-all duration-200 ${btn === "Income" ? "bg-purple-600 text-white shadow-purple-200" :
-                                " bg-purple-50 text-purple-700 font-medium"
-                                }`}>
+                            className={`rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-6 sm:text-base
+            ${btn === "Income"
+                                    ? "bg-purple-600 text-white shadow-purple-200"
+                                    : "bg-purple-50 text-purple-700 hover:bg-purple-100"
+                                }`}
+                        >
                             Income
                         </button>
 
                         <button
                             onClick={() => setbtn("Expense")}
-                            className={`px-6 py-2 rounded-lg hover:bg-rose-100 transition-all duration-200 ${btn === "Expense" ? "bg-purple-600 text-white shadow-purple-200" : " bg-rose-50 text-rose-600 font-medium"}`}>
+                            className={`rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-6 sm:text-base
+            ${btn === "Expense"
+                                    ? "bg-purple-600 text-white shadow-purple-200"
+                                    : "bg-rose-50 text-rose-600 hover:bg-rose-100"
+                                }`}
+                        >
                             Expense
                         </button>
 
                     </div>
 
-
                     {/* Search */}
-                    <div className="relative w-[30vw]">
+                    <div className="relative w-full md:w-[30vw]">
+
                         <input
                             type="search"
                             value={search}
                             onChange={(e) => setsearch(e.target.value)}
                             placeholder="Search transactions..."
-                            className="w-full px-4 py-2.5 pl-10 rounded-lg border border-purple-200 bg-purple-50/50 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all duration-200"
+                            className="w-full rounded-lg border border-purple-200 bg-purple-50/50 py-2.5 pl-10 pr-4 outline-none transition-all duration-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                         />
 
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-purple-400">
                             🔍
                         </span>
+
                     </div>
 
                 </div>
-
 
 
                 {showExpenses.length === 0 ? (

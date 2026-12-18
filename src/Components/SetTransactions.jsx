@@ -18,7 +18,6 @@ const SetTransactions = () => {
     const [isIncome, setisIncome] = useState(false)
 
 
-
     const dispatch = useDispatch()
 
     const addMoneyHandler = (e) => {
