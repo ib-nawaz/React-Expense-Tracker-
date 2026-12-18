@@ -76,7 +76,7 @@ const ShowTransactions = () => {
         if (editamount) {
             numRef.current.focus();
         }
-    },);
+    },[]);
 
     const [btn, setbtn] = useState("All")
     const [search, setsearch] = useState("")
