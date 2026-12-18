@@ -15,6 +15,8 @@ const SetTransactions = () => {
     const [category, setCategory] = useState("");
     const date = new Date().toLocaleDateString();
 
+    const [isIncome, setisIncome] = useState(false)
+
 
 
     const dispatch = useDispatch()
@@ -106,30 +108,54 @@ const SetTransactions = () => {
 
                         <select
                             value={type}
-                            onChange={(e) => setType(e.target.value)}
+                            onChange={(e) => {
+
+                                // setType((e)=>e.target.value)
+
+                                const selectedType = e.target.value;
+                                setType(selectedType);
+                                setisIncome(selectedType === "income");
+                                setCategory("");
+                            }}
                             className={inputStyle}
                         >
                             <option value="">Choose type</option>
                             <option value="income">Income</option>
                             <option value="expense">Expense</option>
                         </select>
+
                     </div>
 
                     <div className="flex min-w-0 flex-col gap-1.5">
                         <label className={labelStyle}>Category</label>
 
-                        <select
-                            value={category}
-                            onChange={(e) => setCategory(e.target.value)}
-                            className={inputStyle}
-                        >
-                            <option value="">Choose category</option>
-                            <option value="food">Food</option>
-                            <option value="salary">Salary</option>
-                            <option value="travel">Travel</option>
-                            <option value="shopping">Shopping</option>
-                            <option value="other">Other</option>
-                        </select>
+                        {isIncome ? (
+                            <select
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                className={inputStyle}
+                            >
+                                <option value="">Choose category</option>
+                                <option value="salary">Salary</option>
+                                <option value="trading">Trading</option>
+                                <option value="rent">Rent</option>
+                                <option value="yt">Youtube</option>
+                                <option value="other">Other</option>
+                            </select>
+                        ) : (
+                            <select
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                className={inputStyle}
+                            >
+                                <option value="">Choose category</option>
+                                <option value="food">Food</option>
+                                <option value="car">Car</option>
+                                <option value="travel">Travel</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="other">Other</option>
+                            </select>
+                        )}
                     </div>
 
                 </div>

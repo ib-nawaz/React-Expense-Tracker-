@@ -1,43 +1,144 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
     List,
-    Search,
     Pencil,
     Trash2,
+    Save,
+    Search
 } from "lucide-react";
+import toast from "react-hot-toast";
 
-import { useSelector, useDispatch } from "react-redux"
-import { removeTrackExpense, editTracker } from "../Features/ExpenseTracker/expSlice"
-import emptyImg from "../Assests/empty.png"
-
+import { useSelector, useDispatch } from "react-redux";
+import { removeTrackExpense, editTracker } from "../Features/ExpenseTracker/expSlice";
+import emptyImg from "../Assests/empty.png";
 
 const ShowTransactions = () => {
 
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
-    const showExpenses = useSelector((state) => state.expense.tracker)
+    const showExpenses = useSelector((state) => state.expense.tracker);
 
-    const [id, setid] = useState(null)
-    const [editamount, seteditamount] = useState("")
+    const [id, setid] = useState(null);
+    const [editamount, seteditamount] = useState(false);
+    const [newAmount, setnewAmount] = useState("");
+    const [newmsg, setnewmsg] = useState("");
+
+    const startEdit = (id, amount, title) => {
+        setid(id);
+        seteditamount(true);
+        setnewAmount(amount);
+        setnewmsg(title)
+        toast.success("Please Edit Your Transaction!")
+    };
+
+    const saveEdit = (id) => {
+
+        if (newmsg.trim() === "" || String(newAmount).trim() === "") {
+            toast.error("Please Put the value")
+            setid(null);
+            seteditamount(false);
+            setnewAmount("");
+            setnewmsg("")
+            return
+        }
+
+        // console.log(newAmount, newmsg, id);
+
+        dispatch(editTracker({
+            id: id,
+            amount: Number(newAmount),
+            title: newmsg
+        }))
+
+        setid(null);
+        seteditamount(false);
+        setnewAmount("");
+        setnewmsg("")
+        toast.success("Transaction Updated")
+    };
 
     const categoryIcons = {
         food: "🎂",
         shopping: "🛍️",
         travel: "✈️",
         salary: "💰",
+        yt: "▶️",
+        rent: "🏠",
+        trading: "📈",
+        car: "🏎️",
         other: "📦"
-    }
+    };
+
+    const numRef = useRef();
+
+    useEffect(() => {
+        if (editamount) {
+            numRef.current.focus();
+        }
+    },);
+
+    const [btn, setbtn] = useState("All")
+    const [search, setsearch] = useState("")
 
     return (
         <>
             <section className="mx-3 my-3 rounded-2xl border border-amber-200 bg-gradient-to-br from-[#FFFCF5] via-[#FFF8F0] to-[#F7EEFF] p-3 shadow-md sm:mx-6 sm:p-4">
 
-
-                <div className="flex items-center gap-2 text-lg font-bold mb-7 text-emerald-600">
+                <div className="mb-7 flex items-center gap-2 text-lg font-bold text-emerald-600">
                     <List size={24} strokeWidth={1.8} />
                     <span>Transactions</span>
                 </div>
+
+                <div className="w-full flex justify-between items-center gap-4 px-4 py-3 bg-white rounded-xl shadow-sm">
+
+                    {/* Filter Buttons */}
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={() => setbtn("All")}
+                            className={`px-6 py-2 rounded-lg font-medium shadow-md transition-all duration-200
+    ${btn === "All"
+                                    ? "bg-purple-600 text-white shadow-purple-200"
+                                    : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                                }`}
+                        >
+                            All
+                        </button>
+
+                        <button
+                            onClick={() => setbtn("Income")}
+                            className={`px-6 py-2 rounded-lg hover:bg-purple-100 transition-all duration-200 ${btn === "Income" ? "bg-purple-600 text-white shadow-purple-200" :
+                                " bg-purple-50 text-purple-700 font-medium"
+                                }`}>
+                            Income
+                        </button>
+
+                        <button
+                            onClick={() => setbtn("Expense")}
+                            className={`px-6 py-2 rounded-lg hover:bg-rose-100 transition-all duration-200 ${btn === "Expense" ? "bg-purple-600 text-white shadow-purple-200" : " bg-rose-50 text-rose-600 font-medium"}`}>
+                            Expense
+                        </button>
+
+                    </div>
+
+
+                    {/* Search */}
+                    <div className="relative w-[30vw]">
+                        <input
+                            type="search"
+                            value={search}
+                            onChange={(e) => setsearch(e.target.value)}
+                            placeholder="Search transactions..."
+                            className="w-full px-4 py-2.5 pl-10 rounded-lg border border-purple-200 bg-purple-50/50 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all duration-200"
+                        />
+
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-purple-400">
+                            🔍
+                        </span>
+                    </div>
+
+                </div>
+
 
 
                 {showExpenses.length === 0 ? (
@@ -45,20 +146,21 @@ const ShowTransactions = () => {
                         <img
                             src={emptyImg}
                             alt="No Transactions"
-                            className="w-full max-w-md object-contain mb-5"
+                            className="mb-5 w-full max-w-md object-contain"
                         />
                     </div>
                 ) : (
 
                     showExpenses.map((item) => (
-                        <div className="flex flex-col gap-3 mb-3.5">
 
-                            <div
-                                key={item.id}
-                                className="flex flex-col gap-3 rounded-xl border border-[#E5D6EA] bg-white/70 p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-4"
-                            >
+                        <div key={item.id} className="mb-3.5 flex flex-col gap-3">
+
+                            <div className="flex flex-col gap-3 rounded-xl border border-[#E5D6EA] bg-white/70 p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-4">
+
                                 {/* Left */}
-                                <div className="flex min-w-0 items-center gap-3 ">
+                                <div className="flex min-w-0 flex-1 items-center gap-3">
+
+                                    {/* Category Icon */}
                                     <div
                                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${item.type === "income"
                                             ? "bg-emerald-500"
@@ -70,22 +172,41 @@ const ShowTransactions = () => {
                                         </div>
                                     </div>
 
-                                    <div className="min-w-0">
-                                        <div className={`truncate text-sm font-bold text-[#594663] capitalize ${item.type === "income"
-                                            ? "text-emerald-500"
-                                            : "text-rose-400"
-                                            }`}>
+                                    {/* Title + Category + Date */}
+                                    <div className="min-w-0 flex-1">
 
-                                            {item.title.length < 4 ? `ㅤ${item.title}ㅤ` : item.title}
-                                        </div>
+                                        {/* Title */}
+                                        {id && id === item.id ? (
+                                            <input
+                                                type="text"
+                                                value={newmsg}
+                                                onChange={(e) => setnewmsg(e.target.value)}
+                                                className="min-w-12 rounded-lg border-2 border-purple-300 bg-white px-2 py-2.5 text-gray-800 outline-none transition-all duration-300 placeholder:text-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 hover:border-purple-400"
+                                                onKeyDown={(e) => { e.key === "Enter" && saveEdit(item.id) }}
 
-                                        <div className={`mt-1 flex flex-wrap items-center gap-2 text-xs ${item.type === "income"
-                                            ? "text-emerald-500"
-                                            : "text-rose-400"
-                                            }`}>
-                                            <span className="capitalize">{item.type}</span>
+                                            />
+                                        ) : (
+                                            <div className={`truncate text-sm font-bold capitalize ${item.type === "income"
+                                                ? "text-emerald-500"
+                                                : "text-rose-400"
+                                                }`}>
+                                                {item.title}
+                                            </div>
+                                        )}
+
+                                        {/* Category + Date */}
+                                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+
+                                            <span className="capitalize text-purple-500">
+                                                {item.category}
+                                            </span>
+
                                             <span className="text-gray-400">•</span>
-                                            <span className="text-gray-500">{item.date}</span>
+
+                                            <span className="text-gray-500">
+                                                {item.date}
+                                            </span>
+
                                         </div>
 
                                     </div>
@@ -93,41 +214,60 @@ const ShowTransactions = () => {
                                 </div>
 
                                 {/* Right */}
-
                                 <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
 
-                                    <div
-                                        className={`whitespace-nowrap text-sm font-bold ${item.type === "income"
-                                            ? "text-emerald-600"
-                                            : "text-rose-500"
-                                            }`}
-                                    >
+                                    {/* Amount */}
+                                    <div className={`whitespace-nowrap text-sm font-bold ${item.type === "income"
+                                        ? "text-emerald-600"
+                                        : "text-rose-500"
+                                        }`}>
                                         {item.type === "income" ? "+" : "-"} ₹{" "}
 
-                                        {item.amount.toLocaleString("en-IN")}
+                                        {id && id === item.id ? (
+                                            <input
+                                                type="number"
+                                                value={newAmount}
+                                                onChange={(e) => setnewAmount(e.target.value)}
+                                                className="min-w-8 rounded-lg border-2 border-purple-300 bg-white px-2 py-2.5 text-gray-800 outline-none transition-all duration-300 placeholder:text-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 hover:border-purple-400"
+                                                ref={numRef}
+                                                onKeyDown={(e) => e.key === "Enter" && saveEdit(item.id)}
+
+                                            />
+                                        ) : (
+                                            <span>
+                                                {item.amount.toLocaleString("en-IN")}
+                                            </span>
+                                        )}
                                     </div>
 
                                     {/* Edit + Delete */}
-
                                     <div className="flex shrink-0 items-center gap-2">
-                                        <button
-                                            type="button"
-                                            title="Edit transaction"
-                                            className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-200 text-amber-600 transition-transform duration-300 hover:scale-105"
-                                            onClick={() => {
-                                                setid(item.id)
-                                                seteditamount(item.editamount)
-                                            }}
-                                        >
 
-                                            <Pencil size={16} />
-                                        </button>
+                                        {id && id === item.id ? (
+                                            <button
+                                                type="button"
+                                                title="Save transaction"
+                                                className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-400 text-amber-600 transition-transform duration-300 hover:scale-105"
+                                                onClick={() => { saveEdit(item.id) }}
+                                            >
+                                                <Save size={16} />
+                                            </button>
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                title="Edit transaction"
+                                                className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-200 text-amber-600 transition-transform duration-300 hover:scale-105"
+                                                onClick={() => { startEdit(item.id, item.amount, item.title) }}
+                                            >
+                                                <Pencil size={16} />
+                                            </button>
+                                        )}
 
                                         <button
-                                            className="flex h-9 w-9 items-center justify-center rounded-lg text-red-700 bg-red-200 transition-transform duration-300 hover:scale-105 "
+                                            className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-200 text-red-700 transition-transform duration-300 hover:scale-105"
                                             onClick={() =>
-                                                (window.confirm("Are You Sure You Want to Delete Your Track ??")) ?
-                                                    dispatch(removeTrackExpense(item.id))
+                                                (window.confirm("Are You Sure You Want to Delete Your Track ??"))
+                                                    ? dispatch(removeTrackExpense(item.id))
                                                     : ""
                                             }
                                         >
@@ -135,15 +275,19 @@ const ShowTransactions = () => {
                                         </button>
 
                                     </div>
+
                                 </div>
+
                             </div>
-                        </div>
+
+                        </div >
 
                     ))
                 )}
+
             </section >
         </>
-    )
-}
+    );
+};
 
-export default ShowTransactions
+export default ShowTransactions;

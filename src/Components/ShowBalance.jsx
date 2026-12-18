@@ -1,9 +1,12 @@
 
 import React from "react";
-import { Wallet, TrendingUp, TrendingDown, Crown } from "lucide-react";
+import {Wallet, TrendingUp, TrendingDown, Crown } from "lucide-react";
+import { useSelector } from "react-redux";
 
 
 const ShowBalance = () => {
+
+    const transactions = useSelector((state) => state.expense.tracker);
 
 
     return (
@@ -27,7 +30,6 @@ const ShowBalance = () => {
 
             <div className="relative grid h-[76px] grid-cols-3 divide-x divide-[#E8D6EE]">
 
-
                 <div className="flex min-w-0 items-center justify-center gap-2 px-1">
                     <Wallet size={20} className="shrink-0 text-[#75459B] sm:size-6" />
 
@@ -43,6 +45,8 @@ const ShowBalance = () => {
                 </div>
 
 
+
+
                 <div className="flex min-w-0 items-center justify-center gap-2 px-1">
                     <TrendingUp size={20} className="shrink-0 text-[#16865B] sm:size-6" />
 
@@ -52,7 +56,7 @@ const ShowBalance = () => {
                         </p>
 
                         <h3 className="truncate text-sm font-extrabold text-[#16865B] sm:text-lg">
-                            ₹0.00
+                            {/* ₹{balance} */}
                         </h3>
                     </div>
                 </div>
@@ -66,7 +70,7 @@ const ShowBalance = () => {
                         </p>
 
                         <h3 className="truncate text-sm font-extrabold text-[#D34A4A] sm:text-lg">
-                            ₹0.00
+                            {/* ₹{balance} */}
                         </h3>
                     </div>
                 </div>
