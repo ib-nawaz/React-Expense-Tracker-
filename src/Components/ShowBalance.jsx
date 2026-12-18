@@ -9,7 +9,7 @@ const ShowBalance = () => {
     const transactions = useSelector((state) => state.expense.tracker);
 
     let total = transactions.map((item) => item.amount).reduce((acc, total) => acc + total, 0)
-    console.log(total)
+    // console.log(total)
 
     let income = transactions.filter(item => item.type === "income").map((item) => item.amount).reduce((acc, total) => acc + total, 0)
 

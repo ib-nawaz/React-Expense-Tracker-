@@ -58,6 +58,7 @@ const ShowTransactions = () => {
         toast.success("Transaction Updated")
     };
 
+
     const categoryIcons = {
         food: "🎂",
         shopping: "🛍️",
@@ -70,16 +71,25 @@ const ShowTransactions = () => {
         other: "📦"
     };
 
+
     const numRef = useRef();
 
     useEffect(() => {
         if (editamount) {
             numRef.current.focus();
         }
-    },[]);
+    }, []);
 
+    //  search 
     const [btn, setbtn] = useState("All")
     const [search, setsearch] = useState("")
+
+    const searchBar = showExpenses.filter((item) =>
+        item.title.toLowerCase().includes(search.toLowerCase()) ||
+        String(item.amount).includes(search)
+    )
+
+    // console.log(searchBar)
 
     return (
         <>
@@ -150,7 +160,7 @@ const ShowTransactions = () => {
                 </div>
 
 
-                {showExpenses.length === 0 ? (
+                {showExpenses.length === 0 || search !== "" && searchBar.length === 0 ? (
                     <div className="flex justify-center">
                         <img
                             src={emptyImg}
@@ -160,7 +170,7 @@ const ShowTransactions = () => {
                     </div>
                 ) : (
 
-                    showExpenses.map((item) => (
+                    (search === "" ? showExpenses : searchBar).map((item) => (
 
                         <div key={item.id} className="mb-3.5 flex flex-col gap-3">
 
@@ -185,7 +195,7 @@ const ShowTransactions = () => {
                                     <div className="min-w-0 flex-1">
 
                                         {/* Title */}
-                                        {id && id === item.id ? (
+                                        {editamount && id === item.id ? (
                                             <input
                                                 type="text"
                                                 value={newmsg}
@@ -232,7 +242,7 @@ const ShowTransactions = () => {
                                         }`}>
                                         {item.type === "income" ? "+" : "-"} ₹{" "}
 
-                                        {id && id === item.id ? (
+                                        {editamount && id === item.id ? (
                                             <input
                                                 type="number"
                                                 value={newAmount}
@@ -252,7 +262,7 @@ const ShowTransactions = () => {
                                     {/* Edit + Delete */}
                                     <div className="flex shrink-0 items-center gap-2">
 
-                                        {id && id === item.id ? (
+                                        {editamount && id === item.id ? (
                                             <button
                                                 type="button"
                                                 title="Save transaction"
