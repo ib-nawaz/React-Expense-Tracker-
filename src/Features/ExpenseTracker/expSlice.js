@@ -46,13 +46,7 @@ export const expenseSlice = createSlice({ //
 
         },
 
-        filterTransactions: (state, action) => {
-            // state.tracker =
-        },
-
-        adjustMoney: (state, track) => {
-            //state.tracker = 
-        }
+      
     }
 })
 

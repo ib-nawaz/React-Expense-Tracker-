@@ -1,6 +1,6 @@
 
-import React from "react";
-import {Wallet, TrendingUp, TrendingDown, Crown } from "lucide-react";
+import React, { useEffect } from "react";
+import { Wallet, TrendingUp, TrendingDown, Crown } from "lucide-react";
 import { useSelector } from "react-redux";
 
 
@@ -8,6 +8,12 @@ const ShowBalance = () => {
 
     const transactions = useSelector((state) => state.expense.tracker);
 
+    let total = transactions.map((item) => item.amount).reduce((acc, total) => acc + total, 0)
+    console.log(total)
+
+    let income = transactions.filter(item => item.type === "income").map((item) => item.amount).reduce((acc, total) => acc + total, 0)
+
+    let expense = transactions.filter((item) => item.type === "expense").map((item) => item.amount).reduce((acc, total) => acc + total, 0)
 
     return (
         <section className="relative mx-3 my-2 h-[120px] overflow-hidden rounded-2xl border border-[#E8C77A] bg-gradient-to-br from-[#FFFCF5] via-[#FFF8F0] to-[#F7EEFF] px-3 py-2 shadow-[0_5px_20px_rgba(125,80,150,0.10)] sm:mx-6 sm:px-5">
@@ -39,7 +45,7 @@ const ShowBalance = () => {
                         </p>
 
                         <h3 className="truncate text-sm font-extrabold text-[#4C285E] sm:text-lg">
-                            ₹0.00
+                            ₹{total}
                         </h3>
                     </div>
                 </div>
@@ -56,7 +62,7 @@ const ShowBalance = () => {
                         </p>
 
                         <h3 className="truncate text-sm font-extrabold text-[#16865B] sm:text-lg">
-                            {/* ₹{balance} */}
+                            ₹{income}
                         </h3>
                     </div>
                 </div>
@@ -70,7 +76,7 @@ const ShowBalance = () => {
                         </p>
 
                         <h3 className="truncate text-sm font-extrabold text-[#D34A4A] sm:text-lg">
-                            {/* ₹{balance} */}
+                            ₹{expense}
                         </h3>
                     </div>
                 </div>
