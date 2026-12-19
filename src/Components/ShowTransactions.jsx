@@ -101,6 +101,7 @@ const ShowTransactions = () => {
             dispatch(setTracker([]));
             setbtn("All");
         }
+        toast.success("All transactions deleted successfully")
     };
 
 
