@@ -96,6 +96,13 @@ const ShowTransactions = () => {
         }
     }
 
+    const handleClearAll = () => {
+        if (window.confirm("Are you sure you want to delete all your transactions?")) {
+            dispatch(setTracker([]));
+            setbtn("All");
+        }
+    };
+
 
     //  search 
     const [search, setsearch] = useState("")
@@ -152,11 +159,10 @@ const ShowTransactions = () => {
                         >
                             Expense
                         </button>
-
                         <button
-                            onClick={() => dispatch(setTracker([]), setbtn("All"))}
+                            onClick={handleClearAll}
                             className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-6 sm:text-base
-            ${btn === "clear"
+    ${btn === "clear"
                                     ? "bg-purple-600 text-white shadow-purple-200"
                                     : "bg-purple-50 text-purple-700 hover:bg-purple-100"
                                 }`}
