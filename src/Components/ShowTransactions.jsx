@@ -10,7 +10,7 @@ import {
 import toast from "react-hot-toast";
 
 import { useSelector, useDispatch } from "react-redux";
-import { removeTrackExpense, editTracker } from "../Features/ExpenseTracker/expSlice";
+import { removeTrackExpense, editTracker, setTracker } from "../Features/ExpenseTracker/expSlice";
 import emptyImg from "../Assests/empty.png";
 
 const ShowTransactions = () => {
@@ -80,15 +80,30 @@ const ShowTransactions = () => {
         }
     }, []);
 
-    //  search 
+    //category
     const [btn, setbtn] = useState("All")
+
+    const filterMoney = () => {
+
+        if (btn === "All") {
+            return showExpenses
+        }
+        else if (btn === "Income") {
+            return showExpenses.filter((item) => item.type === "income")
+
+        } else if (btn === "Expense") {
+            return showExpenses.filter((item) => item.type === "expense")
+        }
+    }
+
+
+    //  search 
     const [search, setsearch] = useState("")
 
     const searchBar = showExpenses.filter((item) =>
         item.title.toLowerCase().includes(search.toLowerCase()) ||
         String(item.amount).includes(search)
     )
-
     // console.log(searchBar)
 
     return (
@@ -100,10 +115,10 @@ const ShowTransactions = () => {
                     <span>Transactions</span>
                 </div>
 
-                <div className="flex w-full flex-col gap-4 rounded-xl bg-white px-3 py-3 shadow-sm sm:px-4 md:flex-row md:items-center md:justify-between">
+                <div className="flex w-full flex-col gap-4 rounded-xl bg-white px-3 py-3 shadow-sm sm:px-4 md:flex-row md:items-center md:justify-between mb-3.5">
 
                     {/* Filter Buttons */}
-                    <div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3">
+                    <div className="flex flex-nowrap items-center gap-2 sm:gap-3">
 
                         <button
                             onClick={() => setbtn("All")}
@@ -138,6 +153,17 @@ const ShowTransactions = () => {
                             Expense
                         </button>
 
+                        <button
+                            onClick={() => dispatch(setTracker([]), setbtn("All"))}
+                            className={`rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-6 sm:text-base
+            ${btn === "clear"
+                                    ? "bg-purple-600 text-white shadow-purple-200"
+                                    : "bg-purple-50 text-purple-700 hover:bg-purple-100"
+                                }`}
+                        >
+                            Clear All
+                        </button>
+
                     </div>
 
                     {/* Search */}
@@ -160,7 +186,7 @@ const ShowTransactions = () => {
                 </div>
 
 
-                {showExpenses.length === 0 || search !== "" && searchBar.length === 0 ? (
+                {filterMoney().length === 0 || search !== "" && searchBar.length === 0 ? (
                     <div className="flex justify-center">
                         <img
                             src={emptyImg}
@@ -170,7 +196,7 @@ const ShowTransactions = () => {
                     </div>
                 ) : (
 
-                    (search === "" ? showExpenses : searchBar).map((item) => (
+                    (search === "" ? filterMoney() : searchBar).map((item) => (
 
                         <div key={item.id} className="mb-3.5 flex flex-col gap-3">
 
