@@ -118,7 +118,7 @@ const ShowTransactions = () => {
                 <div className="flex w-full flex-col gap-4 rounded-xl bg-white px-3 py-3 shadow-sm sm:px-4 md:flex-row md:items-center md:justify-between mb-3.5">
 
                     {/* Filter Buttons */}
-                    <div className="flex flex-nowrap items-center gap-2 sm:gap-3">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
 
                         <button
                             onClick={() => setbtn("All")}
@@ -155,7 +155,7 @@ const ShowTransactions = () => {
 
                         <button
                             onClick={() => dispatch(setTracker([]), setbtn("All"))}
-                            className={`rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-6 sm:text-base
+                            className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-6 sm:text-base
             ${btn === "clear"
                                     ? "bg-purple-600 text-white shadow-purple-200"
                                     : "bg-purple-50 text-purple-700 hover:bg-purple-100"
@@ -226,7 +226,7 @@ const ShowTransactions = () => {
                                                 type="text"
                                                 value={newmsg}
                                                 onChange={(e) => setnewmsg(e.target.value)}
-                                                className="min-w-12 rounded-lg border-2 border-purple-300 bg-white px-2 py-2.5 text-gray-800 outline-none transition-all duration-300 placeholder:text-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 hover:border-purple-400"
+                                                className="w-full min-w-0 rounded-lg border-2 border-purple-300 bg-white px-2.5 py-2 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 hover:border-purple-400"
                                                 onKeyDown={(e) => { e.key === "Enter" && saveEdit(item.id) }}
 
                                             />
@@ -262,18 +262,18 @@ const ShowTransactions = () => {
                                 <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
 
                                     {/* Amount */}
-                                    <div className={`whitespace-nowrap text-sm font-bold ${item.type === "income"
+                                    <div className={`flex min-w-0 flex-1 items-center gap-1 whitespace-nowrap text-sm font-bold sm:flex-initial ${item.type === "income"
                                         ? "text-emerald-600"
                                         : "text-rose-500"
                                         }`}>
-                                        {item.type === "income" ? "+" : "-"} ₹{" "}
+                                        <span>{item.type === "income" ? "+" : "-"} ₹</span>
 
                                         {editamount && id === item.id ? (
                                             <input
                                                 type="number"
                                                 value={newAmount}
                                                 onChange={(e) => setnewAmount(e.target.value)}
-                                                className="min-w-8 rounded-lg border-2 border-purple-300 bg-white px-2 py-2.5 text-gray-800 outline-none transition-all duration-300 placeholder:text-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 hover:border-purple-400"
+                                                className="w-full min-w-0 max-w-[140px] rounded-lg border-2 border-purple-300 bg-white px-2.5 py-2 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 hover:border-purple-400 sm:w-28"
                                                 ref={numRef}
                                                 onKeyDown={(e) => e.key === "Enter" && saveEdit(item.id)}
 
