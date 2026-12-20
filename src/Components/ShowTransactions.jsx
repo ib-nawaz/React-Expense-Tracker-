@@ -98,17 +98,22 @@ const ShowTransactions = () => {
 
     const handleClearAll = () => {
         if (window.confirm("Are you sure you want to delete all your transactions?")) {
-            dispatch(setTracker([]));
+            if (showExpenses.length > 0) {
+                dispatch(setTracker([]));
+                toast.success("All transactions deleted successfully")
+            }
+            else {
+                toast.error("You don't have any transactions yet")
+            }
             setbtn("All");
         }
-        toast.success("All transactions deleted successfully")
     };
 
 
     //  search 
     const [search, setsearch] = useState("")
 
-    const searchBar = showExpenses.filter((item) =>
+    const searchBar = filterMoney().filter((item) =>
         item.title.toLowerCase().includes(search.toLowerCase()) ||
         String(item.amount).includes(search)
     )

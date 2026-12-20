@@ -26,7 +26,8 @@ const ShowBalance = () => {
     }, [transactions]);
 
     // 1250000 ko 12,50,000 dikhata hai (padhne mein easy)
-    const formatAmount = (num) => num.toLocaleString("en-IN");
+    const formatAmount = ((num) =>
+        num.toLocaleString("en-IN"));
 
     return (
         <section className="relative mx-3 my-2 min-h-[120px] overflow-hidden rounded-2xl border border-[#E8C77A] bg-gradient-to-br from-[#FFFCF5] via-[#FFF8F0] to-[#F7EEFF] px-3 py-3 shadow-[0_5px_20px_rgba(125,80,150,0.10)] sm:mx-6 sm:px-5">
